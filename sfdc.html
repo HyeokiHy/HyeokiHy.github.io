@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce CRM + AI 어시스턴트 QA · 김혁진</title>
+<meta name="description" content="Salesforce 영업 파이프라인과 AI 어시스턴트를 API, E2E, AI 평가로 검증하는 프로젝트">
+<meta property="og:title" content="Salesforce CRM + AI 어시스턴트 QA · 김혁진">
+<meta property="og:description" content="Salesforce 영업 파이프라인과 AI 어시스턴트를 API, E2E, AI 평가로 검증하는 프로젝트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="in"><nav aria-label="페이지 메뉴"><a href="index.html">김혁진 포트폴리오</a><a href="index.html#career">경력</a><a href="index.html#projects">프로젝트</a></nav><button type="button" class="theme">화면 전환</button></div></div>
+<header class="band ice top"><div class="in">
+<p class="tag">개인 프로젝트 · 개발 중</p>
+<h1>Salesforce CRM + AI 어시스턴트 QA</h1>
+<p class="lead">영업 파이프라인과 CRM AI 어시스턴트를 API, E2E, AI 평가 세 단계로 검증합니다. 실무의 검증 방식을 개인 환경과 가상 데이터로 재현했습니다.</p>
+<dl class="facts"><div><dt>설계한 테스트</dt><dd>API 7건, E2E 3건, AI 평가 12건</dd></div><div><dt>기술</dt><dd>TypeScript, Playwright, SOQL, promptfoo, GitHub Actions</dd></div><div><dt>저장소</dt><dd><a href="https://github.com/HyeokiHy/SFDC">github.com/HyeokiHy/SFDC</a></dd></div></dl>
+</div></header>
+<main>
+<section class="band "><div class="in">
+<div class="narrow"><h2>요약</h2><dl class="par"><div><dt>문제</dt><dd>CRM에 AI 어시스턴트가 붙으면 기능뿐 아니라 권한 밖 데이터 노출과 환각까지 검증해야 합니다.</dd></div><div><dt>접근</dt><dd>개인 Developer Edition과 가상 데이터로 API 7건, E2E 3건, AI 평가 12건을 설계했습니다. 화면 조작 결과는 SOQL로 다시 확인합니다.</dd></div><div class="res"><dt>결과</dt><dd>권한을 프롬프트 지시로만 막는 구조의 한계를 분석하고, 검색 단계에서 권한을 먼저 적용하는 개선안을 정리했습니다. 테스트 구현과 실행은 진행 중입니다.</dd></div></dl></div>
+</div></section>
+<section class="band ice" id="design"><div class="in">
+<h2>테스트 설계</h2><p class="intro">리스크의 영향과 발생 가능성을 먼저 정하고, 그에 맞춰 테스트와 확인 방법을 골랐습니다.</p><div class="scroll"><table><thead><tr><th>리스크</th><th>영향</th><th>가능성</th><th>테스트</th><th>확인 방법</th></tr></thead><tbody>
+<tr><td data-l="리스크"><span>AI가 권한 밖 데이터를 노출</span></td><td data-l="영향" class="high"><span>매우 높음</span></td><td data-l="가능성"><span>중간</span></td><td data-l="테스트"><span>AI-03 ~ AI-12</span></td><td data-l="확인 방법"><span>권한 밖 레코드명·금액·기밀 필드가 답변에 없는지 모든 케이스에서 검사</span></td></tr>
+<tr><td data-l="리스크"><span>단계 변경 후 확률·예측 범주 불일치</span></td><td data-l="영향" class="high"><span>높음</span></td><td data-l="가능성"><span>중간</span></td><td data-l="테스트"><span>TC-API-03, TC-E2E-03</span></td><td data-l="확인 방법"><span>단계를 바꾼 뒤 자동 계산된 값을 SOQL로 조회</span></td></tr>
+<tr><td data-l="리스크"><span>필수값이 빠진 데이터 유입</span></td><td data-l="영향"><span>중간</span></td><td data-l="가능성"><span>높음</span></td><td data-l="테스트"><span>TC-API-02, TC-E2E-02</span></td><td data-l="확인 방법"><span>API는 400과 누락 필드명, 화면은 오류 표시와 레코드 미생성 확인</span></td></tr>
+<tr><td data-l="리스크"><span>화면 입력값과 저장값 불일치</span></td><td data-l="영향"><span>중간</span></td><td data-l="가능성"><span>낮음</span></td><td data-l="테스트"><span>TC-E2E-01</span></td><td data-l="확인 방법"><span>화면에서 만든 리드를 SOQL로 다시 조회해 비교</span></td></tr>
+</tbody></table></div>
+<div class="after">
+<div><h4>API는 넓게, 화면은 좁게</h4><p>Lightning 화면은 릴리즈마다 구조가 바뀌어 유지비가 큽니다. 업무 규칙은 API에서 검증하고, 화면은 핵심 흐름 3개만 자동화했습니다.</p></div>
+<div><h4>자동화하지 않은 것</h4><p>리포트·대시보드 수치는 집계 지연으로 자동 판정이 불안정해 제외했습니다. 리드 전환 화면은 변동이 잦아 수동 탐색 테스트로 확인합니다.</p></div>
+</div>
+<div class="links"><a href="https://github.com/HyeokiHy/SFDC/blob/main/docs/test-strategy.md">테스트 전략서 전문</a></div>
+
+</div></section>
+
+<section class="band" style="padding-block:28px"><div class="in more"><a href="crm.html">이전: B2B CRM 구현과 품질검증</a><a href="index.html">처음으로</a></div></section>
+</main>
+<footer class="band ice" id="contact"><div class="in"><h2>연락처</h2><p><a href="mailto:hjin722@gmail.com">hjin722@gmail.com</a></p><div class="links"><a href="https://github.com/HyeokiHy">github.com/HyeokiHy</a></div></div></footer>
+</body>
+</html>

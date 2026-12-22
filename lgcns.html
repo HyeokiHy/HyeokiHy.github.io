@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LG CNS B2B SaaS CRM 품질검증 · 김혁진</title>
+<meta name="description" content="Salesforce 기반 B2B CRM 품질검증 경력과 결함 사례 3건">
+<meta property="og:title" content="LG CNS B2B SaaS CRM 품질검증 · 김혁진">
+<meta property="og:description" content="Salesforce 기반 B2B CRM 품질검증 경력과 결함 사례 3건">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="in"><nav aria-label="페이지 메뉴"><a href="index.html">김혁진 포트폴리오</a><a href="index.html#career">경력</a><a href="index.html#projects">프로젝트</a></nav><button type="button" class="theme">화면 전환</button></div></div>
+<header class="band ice top"><div class="in">
+<p class="tag">경력 · 재직 중</p>
+<h1>LG CNS B2B SaaS CRM 품질검증</h1>
+<p class="lead">LG그룹 계열사가 사용하는 Salesforce 기반 CRM입니다. 1주 단위 Sprint에서 요구사항·기능 명세·인터페이스 정의서를 검토해 TC를 설계합니다.</p>
+<dl class="facts"><div><dt>역할</dt><dd>QA Engineer</dd></div><div><dt>기간</dt><dd>2023.02 ~ 2025.04<br>2026.01 ~ 현재</dd></div><div><dt>기술</dt><dd>Salesforce, SOQL, SQL, Jira, Postman, Python, Selenium</dd></div></dl>
+</div></header>
+<main>
+<section class="band "><div class="in">
+<h2>데이터를 확인하는 방법</h2><p class="intro">화면의 결과만 보지 않고, 같은 동작이 API와 DB에 남긴 결과를 업무 규칙과 비교합니다.</p><figure class="dia"><div class="row">
+<div class="box"><b>화면</b>사용자에게 정상으로 처리된 것처럼 보이는지 확인<em>정상</em></div>
+<div class="box"><b>API</b>Postman과 인터페이스 정의서로 응답을 확인<em>200 정상 응답</em></div>
+<div class="box key"><b>DB</b>SOQL/SQL로 실제 저장된 데이터를 조회<em>잘못된 데이터가 생성됨: 결함</em></div>
+</div><div class="rule">세 결과를 모두 업무 규칙의 기대 결과와 비교</div>
+<figcaption>검증 방식을 설명하는 그림입니다. 실제 시스템 화면이나 데이터가 아닙니다.</figcaption></figure>
+</div></section>
+<section class="band ice"><div class="in">
+<div class="narrow"><h2>주요 사례</h2><div style="height:20px"></div><div class="work"><h3>릴리즈 전에 막은 권한 데이터 결함</h3><dl class="par"><div><dt>상황</dt><dd>신규 데이터 처리 기능이 화면에서는 정상으로 동작했고 API도 200으로 응답했습니다. 하지만 접근 권한이 없는 데이터까지 바뀐다면 권한 위배입니다. 그대로 릴리즈하면 권한과 소속에 맞지 않는 데이터가 노출되거나 실적 산정 데이터가 오염될 수 있었습니다.</dd></div><div><dt>한 일</dt><dd>기능에 적용된 권한과 로직을 알고 있어 데이터 검증까지 테스트 범위에 넣었습니다. SOQL/SQL로 저장 데이터를 조회해 업무 규칙에 따른 기대 결과와 비교하고, 후속 업무에 미칠 영향도 분석했습니다.</dd></div><div class="res"><dt>결과</dt><dd>권한 데이터의 생성·삭제 결과가 업무 규칙과 다른 결함을 단독으로 찾았습니다. Jira로 개발자에게 공유하고 일정을 논의한 뒤 PM에게 전달했습니다. 릴리즈 일정이 조정됐고, 수정 후 확인 테스트를 통과했습니다.</dd></div></dl></div>
+<div class="work"><h3>국내와 해외가 다른 데이터 전환 규칙</h3><dl class="par"><div><dt>상황</dt><dd>고객 정보를 다음 업무 단계로 전환하는 규칙이 사업부와 국가에 따라 달랐습니다. 공통으로 쓰는 필드의 로직을 수정하면서 해외 전환 데이터가 오염되는 문제가 생겼습니다.</dd></div><div><dt>한 일</dt><dd>하나로 처리하던 값을 국가별로 분리하자고 개발자에게 제안했습니다. 고객사와 PM이 함께 참여한 메일에서 변경 사항을 합의했습니다.</dd></div><div class="res"><dt>결과</dt><dd>제안한 방식이 실제 로직에 반영됐습니다. 여러 국가의 전환을 다시 검증해 데이터 오염이 없음을 확인했습니다.</dd></div></dl></div>
+<div class="work"><h3>담당 조직까지 구분한 결재라인 검증</h3><dl class="par"><div><dt>상황</dt><dd>결재라인을 사업부 단위로 자동 지정하는 기능이었습니다. 같은 사업부라도 하위 조직마다 담당자가 달라, 담당이 아닌 건까지 승인할 위험이 있었습니다.</dd></div><div><dt>한 일</dt><dd>테스트 범위를 하위 조직 단위까지 나눠 결재라인이 맞게 지정되는지 확인했습니다. 주간회의에서 판단 기준을 사업부에서 조직 단위로 세분화하자고 제안했습니다.</dd></div><div class="res"><dt>결과</dt><dd>특정 조직에서만 발생하는 처리 오류를 찾았고, 판단 기준을 세분화하자는 제안이 받아들여졌습니다. 바뀐 로직을 다시 테스트해 통과를 확인했습니다.</dd></div></dl></div>
+<div class="work"><h3>그 밖의 업무</h3><ul class="also">
+<li>Postman과 인터페이스 정의서로 REST API와 유관 시스템 간 데이터 전달 검증</li>
+<li>Selenium E2E 시나리오 운영·유지보수. 화면 변경에 맞춰 Selector를 고치고 Wait 조건을 조정해 안정화</li>
+<li>Jira로 결함과 개선사항을 관리하고 개발자·기획자와 원인 및 수정 범위 협의</li></ul></div></div>
+</div></section>
+
+<section class="band" style="padding-block:28px"><div class="in more"><span></span><a href="hyundai.html">다음: 현대홈쇼핑 차세대 ARS 중계서버</a></div></section>
+</main>
+<footer class="band ice" id="contact"><div class="in"><h2>연락처</h2><p><a href="mailto:hjin722@gmail.com">hjin722@gmail.com</a></p><div class="links"><a href="https://github.com/HyeokiHy">github.com/HyeokiHy</a></div></div></footer>
+</body>
+</html>

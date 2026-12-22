@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현대홈쇼핑 차세대 ARS 중계서버 · 김혁진</title>
+<meta name="description" content="ARS 중계서버 이관 개발과 검증, 분산 부하 테스트">
+<meta property="og:title" content="현대홈쇼핑 차세대 ARS 중계서버 · 김혁진">
+<meta property="og:description" content="ARS 중계서버 이관 개발과 검증, 분산 부하 테스트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="in"><nav aria-label="페이지 메뉴"><a href="index.html">김혁진 포트폴리오</a><a href="index.html#career">경력</a><a href="index.html#projects">프로젝트</a></nav><button type="button" class="theme">화면 전환</button></div></div>
+<header class="band ice top"><div class="in">
+<p class="tag">경력</p>
+<h1>현대홈쇼핑 차세대 ARS 중계서버</h1>
+<p class="lead">C/C++·Tuxedo 기반 중계서버를 Java·Spring·MyBatis로 옮기는 프로젝트입니다. 고객·배송지·주문 등 API 24개의 개발과 검증을 맡았습니다.</p>
+<dl class="facts"><div><dt>역할</dt><dd>Backend Engineer</dd></div><div><dt>기간</dt><dd>2025.05 ~ 2025.12</dd></div><div><dt>담당 범위</dt><dd>API 24개 (기존 이관 21개, 외부 채널 연동용 신규 3개)</dd></div><div><dt>기술</dt><dd>Java, Spring, MyBatis, Oracle, C++, Tuxedo, Linux, Postman, Apache JMeter</dd></div></dl>
+</div></header>
+<main>
+<section class="band "><div class="in">
+<div class="narrow"><h2>주요 사례</h2><div style="height:20px"></div><div class="work"><h3>오류 없이 뒤바뀔 뻔한 상담 신청</h3><dl class="par"><div><dt>상황</dt><dd>파트별 담당자가 작성한 명세에 따라 개발하면서, 상담 신청 API의 동의 여부가 Y/N에서 1/2로 바뀌었습니다. 하지만 이 값을 받는 다음 API는 Y가 아니면 모두 N으로 처리하고 있었습니다.</dd></div><div><dt>한 일</dt><dd>Linux 서버에서 기존 서버와 새 서버의 로그를 비교해 두 API가 주고받는 값이 다른 것을 찾았습니다. 받는 쪽의 로직은 그대로 두고, 값을 보내는 쪽을 Y/N으로 고쳤습니다.</dd></div><div class="res"><dt>결과</dt><dd>그대로 배포했다면 상담을 신청한 고객도 거부로 처리돼 전화를 받지 못했을 결함을 배포 전에 막았습니다.</dd></div></dl></div>
+<div class="work"><h3>기존 서버와 새 서버의 결과 비교</h3><dl class="par"><div><dt>상황</dt><dd>새 서버도 기존과 같은 업무 결과를 반환해야 했습니다. 일부 조회 API는 메신저 채널에서도 쓸 수 있어야 해서, 의도한 차이와 결함을 구분해야 했습니다.</dd></div><div><dt>한 일</dt><dd>Postman으로 두 서버에 같은 API 시나리오를 실행해 처리 결과와 응답시간을 비교했습니다. 테스트 기기로 직접 통화한 녹취도 비교하고, 개발·스테이징·운영 환경에서 차례로 확인했습니다. Linux 서버의 로그로 요청값과 응답값도 확인했습니다. 신규 API 3개는 메신저 채널에 연결하기 전에 개발용 챗봇으로 응답을 먼저 검증했습니다.</dd></div><div class="res"><dt>결과</dt><dd>메신저 채널 호환을 위해 의도한 차이 외에는 처리 결과가 같음을 확인했고, 응답시간 개선 효과도 검증했습니다.</dd></div></dl></div>
+<div class="work"><h3>피크타임을 가정한 부하 테스트</h3><dl class="par"><div><dt>상황</dt><dd>기념일처럼 요청이 몰리는 피크타임에도 안정적으로 동작하는지 확인해야 했습니다.</dd></div><div><dt>한 일</dt><dd>JMeter를 마스터 1대와 슬레이브 2대로 구성해 분산 부하 테스트를 하고 TPS, 응답시간, Timeout, 요청 적체를 분석했습니다. 유난히 부하가 큰 API의 쿼리에서 FULL OUTER JOIN을 찾아, 실제로 참조해야 하는 범위를 분석한 뒤 INNER JOIN으로 바꿨습니다.</dd></div><div class="res"><dt>결과</dt><dd>요청이 일정 수준을 넘으면 응답이 느려지고 일부가 Timeout되는 원인이 개발 서버의 커넥션 풀 부족임을 확인했습니다. 쿼리는 수정 후 같은 조건으로 재검증했고, 테스트 결과는 이후 서버 운영의 기준으로 쓰였습니다.</dd></div></dl></div>
+</div>
+</div></section>
+<section class="band ice"><div class="in">
+<h2>분산 부하 테스트 구성</h2><p class="intro">마스터에서 테스트를 시작하면 슬레이브 2대가 함께 부하를 만듭니다.</p><figure class="dia"><div class="load">
+<div class="box mas"><b>JMeter 마스터</b>테스트 시작과 결과 수집</div>
+<div class="box gen g1"><b>슬레이브 1</b>부하 생성</div>
+<div class="box gen"><b>슬레이브 2</b>부하 생성</div>
+<div class="box srv"><b>중계서버</b>Spring·MyBatis<em>쿼리의 JOIN 범위 개선</em></div>
+<div class="box db key"><b>DB 연결</b>요청이 몰리면 대기 발생<em>개발 서버 커넥션 풀 부족</em></div>
+</div><figcaption>테스트 구성을 단순하게 나타낸 그림입니다. 실제 서버 구성도가 아닙니다.</figcaption></figure>
+</div></section>
+
+<section class="band" style="padding-block:28px"><div class="in more"><a href="lgcns.html">이전: LG CNS B2B SaaS CRM 품질검증</a><a href="b2c.html">다음: B2C 쇼핑몰 테스트 자동화</a></div></section>
+</main>
+<footer class="band ice" id="contact"><div class="in"><h2>연락처</h2><p><a href="mailto:hjin722@gmail.com">hjin722@gmail.com</a></p><div class="links"><a href="https://github.com/HyeokiHy">github.com/HyeokiHy</a></div></div></footer>
+</body>
+</html>

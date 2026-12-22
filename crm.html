@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B CRM 구현과 품질검증 · 김혁진</title>
+<meta name="description" content="Spring Boot로 CRM을 직접 구현하고 단계 전환 규칙과 권한을 검증한 프로젝트">
+<meta property="og:title" content="B2B CRM 구현과 품질검증 · 김혁진">
+<meta property="og:description" content="Spring Boot로 CRM을 직접 구현하고 단계 전환 규칙과 권한을 검증한 프로젝트">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="topbar"><div class="in"><nav aria-label="페이지 메뉴"><a href="index.html">김혁진 포트폴리오</a><a href="index.html#career">경력</a><a href="index.html#projects">프로젝트</a></nav><button type="button" class="theme">화면 전환</button></div></div>
+<header class="band ice top"><div class="in">
+<p class="tag">개인 프로젝트 · 공개</p>
+<h1>B2B CRM 구현과 품질검증</h1>
+<p class="lead">영업 단계를 관리하는 CRM을 Spring Boot로 직접 구현하고, 단계 전환에 필요한 입력값과 권한 규칙을 화면과 API에서 검증했습니다.</p>
+<dl class="facts"><div><dt>결과</dt><dd>테스트 13건 통과 (2026.12.22)</dd></div><div><dt>기술</dt><dd>Java, Spring Boot, Python, pytest, Playwright, Docker</dd></div><div><dt>자료</dt><dd><a href="https://github.com/HyeokiHy/CRM">저장소</a>, <a href="https://hyeokihy.github.io/CRM/">Allure 리포트</a></dd></div></dl>
+</div></header>
+<main>
+<section class="band "><div class="in">
+<div class="narrow"><h2>요약</h2><dl class="par"><div><dt>문제</dt><dd>영업 건이 필요한 정보나 권한 없이 다음 단계로 넘어가면 안 됩니다.</dd></div><div><dt>접근</dt><dd>Spring Boot로 CRM을 직접 구현하고, 단계 전환 규칙과 권한을 화면과 API에서 검증했습니다. 거부 응답과 함께 기존 단계가 그대로인지도 확인합니다.</dd></div><div class="res"><dt>결과</dt><dd>테스트 13건이 모두 통과했습니다(2026.12.22). GitHub Actions에서 실행하고 <a href="https://hyeokihy.github.io/CRM/">Allure 리포트</a>를 공개합니다.</dd></div></dl></div><div class="wide"><figure><img src="img/crm.webp" width="1200" height="760" alt="직접 구현한 CRM의 영업 단계 보드"><figcaption>직접 구현한 CRM 화면(예시 데이터)</figcaption></figure></div>
+</div></section>
+<section class="band ice"><div class="in">
+<h2>업무 규칙과 테스트</h2><p class="intro">거부되는지만 보지 않고, 기존 단계가 그대로인지와 허용된 사용자가 성공하는지도 함께 확인합니다.</p><div class="scroll"><table><thead><tr><th>품질 위험</th><th>구현한 규칙</th><th>확인 방법</th></tr></thead><tbody>
+<tr><td data-l="품질 위험"><span>불완전한 고객 정보로 영업 진행</span></td><td data-l="구현한 규칙"><span>다음 단계로 가려면 고객사, 담당자, 0보다 큰 금액이 필요</span></td><td data-l="확인 방법"><span>화면과 API에서 400 응답과 단계 유지 확인</span></td></tr>
+<tr><td data-l="품질 위험"><span>실행 정보 없이 입찰 판단</span></td><td data-l="구현한 규칙"><span>장소와 예상 품목이 필요</span></td><td data-l="확인 방법"><span>항목을 하나씩 빼고 거부와 단계 유지 확인</span></td></tr>
+<tr><td data-l="품질 위험"><span>승인 권한 우회</span></td><td data-l="구현한 규칙"><span>수주 단계 승인은 관리자만 가능</span></td><td data-l="확인 방법"><span>일반 사용자 403 확인 후, 관리자 승인과 확률 75% 확인</span></td></tr>
+<tr><td data-l="품질 위험"><span>다른 사람의 영업 건 종료</span></td><td data-l="구현한 규칙"><span>담당자 또는 관리자만 종료 가능</span></td><td data-l="확인 방법"><span>비담당자 403 확인 후, 담당자 종료와 확률 100% 확인</span></td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band "><div class="in">
+<h2>테스트 리포트</h2><p class="intro">2026.12.22에 실행한 Allure 리포트입니다. 화면 테스트 11건과 API 테스트 2건이 모두 통과했습니다.</p><div class="shots still"><figure><img src="img/report-1.webp" width="715" height="640" alt="Allure 리포트 요약. 테스트 13건, 통과율 100%"><figcaption>전체 결과 요약</figcaption></figure><figure><img src="img/report-2.webp" width="740" height="662" alt="Allure 리포트의 테스트 목록. 단계 전환 테스트 5건이 모두 통과"><figcaption>단계 전환 규칙 테스트 목록</figcaption></figure></div>
+</div></section>
+
+<section class="band" style="padding-block:28px"><div class="in more"><a href="b2c.html">이전: B2C 쇼핑몰 테스트 자동화</a><a href="sfdc.html">다음: Salesforce CRM + AI 어시스턴트 QA</a></div></section>
+</main>
+<footer class="band ice" id="contact"><div class="in"><h2>연락처</h2><p><a href="mailto:hjin722@gmail.com">hjin722@gmail.com</a></p><div class="links"><a href="https://github.com/HyeokiHy">github.com/HyeokiHy</a></div></div></footer>
+</body>
+</html>
