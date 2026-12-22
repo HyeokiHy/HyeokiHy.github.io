@@ -17,14 +17,14 @@
 <body>
 <div class="topbar"><div class="in"><nav aria-label="페이지 메뉴"><a href="index.html">김혁진 포트폴리오</a><a href="index.html#career">경력</a><a href="index.html#projects">프로젝트</a></nav><button type="button" class="theme">화면 전환</button></div></div>
 <header class="band ice top"><div class="in">
-<p class="tag">개인 프로젝트 · 구축 중</p>
+<p class="tag">개인 프로젝트 · 공개 · 구축 중</p>
 <h1>B2C 쇼핑몰 테스트 자동화</h1>
-<p class="lead">공개 데모 쇼핑몰 Toolshop의 API와 상품 목록·로그인·장바구니 화면을 검증합니다. 찾은 결함은 테스트로 재현하고, 고쳐지면 테스트가 알려 주도록 관리합니다.</p>
-<dl class="facts"><div><dt>결과</dt><dd>테스트 100건, 결함 10건</dd></div><div><dt>기술</dt><dd>Python, pytest, Playwright, pydantic, Allure, GitHub Actions</dd></div><div><dt>저장소</dt><dd>공개 예정</dd></div></dl>
+<p class="lead">공개 데모 쇼핑몰 Toolshop의 API와 상품 목록·로그인·장바구니·내 계정 화면을 검증합니다. 찾은 결함은 테스트로 재현하고, 고쳐지면 테스트가 알려 주도록 관리합니다.</p>
+<dl class="facts"><div><dt>결과</dt><dd>테스트 112건, 결함 10건</dd></div><div><dt>기술</dt><dd>Python, pytest, Playwright, pydantic, Allure, GitHub Actions</dd></div><div><dt>저장소</dt><dd><a href="https://github.com/HyeokiHy/B2C-Automation">github.com/HyeokiHy/B2C-Automation</a></dd></div></dl>
 </div></header>
 <main>
 <section class="band "><div class="in">
-<div class="narrow"><h2>요약</h2><dl class="par"><div><dt>문제</dt><dd>여러 사람이 함께 쓰는 공개 데모라 데이터가 계속 바뀌고, 화면만 봐서는 놓치는 결함이 있습니다.</dd></div><div><dt>접근</dt><dd>화면을 API 응답과 비교하고, 응답 구조는 pydantic으로 검증합니다. 도구 선택과 구조를 정한 이유는 설계 결정 문서 6건으로 남겼습니다.</dd></div><div class="res"><dt>결과</dt><dd>테스트 100건을 만들고 결함 10건을 재현했습니다. CI에서 실행한 65건은 59건 통과, 6건은 알려진 결함 재현입니다(2026.12.22). 화면 테스트 35건은 사이트의 봇 확인을 우회하지 않고 로컬에서 실행합니다.</dd></div></dl><h3 class="rh">역할</h3><div class="two"><div class="box"><b>직접 한 일</b>사이트를 써 보며 결함이 생길 만한 곳을 판단하고, 테스트 범위와 확인할 내용을 정해 지시했습니다. 도구와 테스트 원칙을 정하고 PR을 머지했습니다.</div><div class="box"><b>AI(Claude Code)가 한 일</b>지시에 따라 사이트 동작을 조사하고, 테스트 코드와 문서를 작성했습니다. 테스트를 실행하고 실패 원인을 분석했습니다.</div></div></div>
+<div class="narrow"><h2>요약</h2><dl class="par"><div><dt>문제</dt><dd>여러 사람이 함께 쓰는 공개 데모라 데이터가 계속 바뀌고, 화면만 봐서는 놓치는 결함이 있습니다.</dd></div><div><dt>접근</dt><dd>화면을 API 응답과 비교하고, 응답 구조는 pydantic으로 검증합니다. 도구 선택과 구조를 정한 이유는 <a href="https://github.com/HyeokiHy/B2C-Automation/tree/main/docs/decisions">설계 결정 문서 7건</a>으로 남겼습니다.</dd></div><div class="res"><dt>결과</dt><dd>테스트 112건을 만들고 결함 10건을 재현했습니다. CI에서 실행한 67건은 61건 통과, 6건은 알려진 결함 재현입니다(2026.12.22). 화면 테스트 45건은 사이트의 봇 확인을 우회하지 않고 로컬에서 실행합니다.</dd></div></dl><h3 class="rh">역할</h3><div class="two"><div class="box"><b>직접 한 일</b>사이트를 써 보며 결함이 생길 만한 곳을 판단하고, 테스트 범위와 확인할 내용을 정해 지시했습니다. 도구와 테스트 원칙을 정하고 PR을 머지했습니다.</div><div class="box"><b>AI(Claude Code)가 한 일</b>지시에 따라 사이트 동작을 조사하고, 테스트 코드와 문서를 작성했습니다. 테스트를 실행하고 실패 원인을 분석했습니다.</div></div></div>
 </div></section>
 <section class="band ice" id="defects"><div class="in">
 <h2>대표 결함 사례</h2><article class="bug">
@@ -54,7 +54,7 @@
 
 </div></section>
 <section class="band "><div class="in">
-<h2>찾은 결함 전체</h2><p class="intro">모두 올바른 동작을 기대하는 테스트로 남겨 두었습니다.</p><div class="bugs"><div class="scroll"><table><thead><tr><th>번호</th><th>대상</th><th>결함</th></tr></thead><tbody>
+<h2>찾은 결함 전체</h2><p class="intro">모두 올바른 동작을 기대하는 테스트로 남겨 두었습니다. 결함으로 본 근거와 테스트 위치는 <a href="https://github.com/HyeokiHy/B2C-Automation/blob/main/docs/known-bugs.md">알려진 결함 문서</a>에 있습니다.</p><div class="bugs"><div class="scroll"><table><thead><tr><th>번호</th><th>대상</th><th>결함</th></tr></thead><tbody>
 <tr><td data-l="번호"><span>BUG-001</span></td><td data-l="대상"><span>API</span></td><td data-l="결함"><span>이메일 형식을 확인하지 않고 가입됨</span></td></tr>
 <tr><td data-l="번호"><span>BUG-002</span></td><td data-l="대상"><span>API·화면</span></td><td data-l="결함"><span>나눠 담으면 최대 수량 99를 넘길 수 있음</span></td></tr>
 <tr><td data-l="번호"><span>BUG-003</span></td><td data-l="대상"><span>API</span></td><td data-l="결함"><span>품절 상품이 장바구니에 담김</span></td></tr>
