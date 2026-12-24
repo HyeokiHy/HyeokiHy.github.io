@@ -36,11 +36,23 @@
   const links = [...document.querySelectorAll('.topbar a[href^="#"]')];
   if (links.length) {
     const spots = links.map(a => [a, document.querySelector(a.getAttribute('href'))]).filter(x => x[1]);
+    const top = document.querySelector('.totop');
+    const nav = document.querySelector('.topbar nav');
+    const cut = () => nav.classList.toggle('cut', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+    nav.addEventListener('scroll', cut, { passive: true });
+    addEventListener('resize', cut);
+    cut();
+    let last;
     const mark = () => {
       const end = scrollY > 20 && innerHeight + scrollY >= root.scrollHeight - 2;
       let now = spots[0];
       if (end) now = spots[spots.length - 1];
       else if (scrollY > 20) spots.forEach(x => { if (x[1].getBoundingClientRect().top < innerHeight * .35) now = x; });
+      if (top) top.classList.toggle('off', scrollY < innerHeight * .6);
+      if (now !== last) {
+        last = now;
+        nav.scrollTo({ left: now[0].getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - nav.clientWidth / 2 + now[0].offsetWidth / 2, behavior: 'smooth' });
+      }
       spots.forEach(x => x === now ? x[0].setAttribute('aria-current', 'true') : x[0].removeAttribute('aria-current'));
     };
     addEventListener('scroll', mark, { passive: true });
